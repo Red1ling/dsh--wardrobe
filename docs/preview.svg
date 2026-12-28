@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="小满的衣柜 Xiaoman's Wardrobe">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14213d"/>
+      <stop offset="0.55" stop-color="#203a6e"/>
+      <stop offset="1" stop-color="#4b6fb5"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce9ff"/>
+      <stop offset="1" stop-color="#8fb3f2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.75" cy="0.2" r="0.7">
+      <stop offset="0" stop-color="#9bc4ff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#9bc4ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g opacity="0.16" stroke="#cfe1ff" stroke-width="1">
+    <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200"/>
+    <path d="M120 0v630M240 0v630M360 0v630M480 0v630M600 0v630M720 0v630M840 0v630M960 0v630M1080 0v630"/>
+  </g>
+  <g transform="translate(96 148)">
+    <rect x="0" y="0" width="152" height="152" rx="40" fill="#f4f8ff" opacity="0.1" stroke="#dce9ff" stroke-opacity="0.4"/>
+    <path d="M76 28c5 14 16 22 30 22s25-8 30-22" fill="none" stroke="#f4f8ff" stroke-width="9" stroke-linecap="round"/>
+    <path d="M76 50 42 73c-8 5-13 12-15 21l-14 41 37 12 17-26v32c-6 31-17 55-31 76-4 6 0 13 7 13h87c7 0 11-7 7-13-14-21-25-45-31-76v-32l17 26 37-12-14-41c-2-9-7-16-15-21L110 50" fill="url(#dress)" opacity="0.96"/>
+    <path d="M68 172c20 8 56 8 76 0" fill="none" stroke="#203a6e" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <g fill="#f6f9ff" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif">
+    <text x="300" y="252" font-size="28" letter-spacing="8" opacity="0.72">DEEPSEEK HARNESS PLUGIN</text>
+    <text x="296" y="342" font-size="72" font-weight="700">小满的衣柜</text>
+    <text x="300" y="402" font-size="34" opacity="0.9">Xiaoman&#39;s Wardrobe</text>
+    <text x="300" y="470" font-size="24" opacity="0.68">成图 · 参考图 · 提示词 · 今天穿</text>
+  </g>
+  <g transform="translate(300 512)" fill="none" stroke="#f4f8ff" stroke-width="2" opacity="0.65">
+    <rect x="0" y="0" width="290" height="52" rx="26"/>
+    <text x="26" y="34" fill="#f4f8ff" stroke="none" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif" font-size="20">A local wardrobe in your sidebar</text>
+  </g>
+  <g transform="translate(1032 520)" opacity="0.5">
+    <circle cx="0" cy="0" r="4" fill="#dce9ff"/>
+    <circle cx="28" cy="0" r="4" fill="#dce9ff"/>
+    <circle cx="56" cy="0" r="4" fill="#dce9ff"/>
+  </g>
+</svg>

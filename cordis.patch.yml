@@ -1,0 +1,6 @@
+# 小满的衣柜：侧边栏入口 + 主面板 + Host 工具。
+# 默认把 wardrobe.json 和缩略图放在 ~/.dsh/xiaoman-wardrobe；
+# 需要换位置时，在 profile 的 cordis.patch.yml 里给这个条目加 config.dataDir。
+- insert:
+    - id: xiaoman-wardrobe
+      name: dsh-xiaoman-wardrobe

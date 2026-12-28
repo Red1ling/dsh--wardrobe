@@ -1,0 +1,8 @@
+url: https://github.com/RedTiling/dsh--wardrobe
+name: RedTiling/dsh--wardrobe
+category: ui
+description:
+  en: "A local-first wardrobe gallery for DSH: browse outfits by owner and category, see full images and references, set today's outfit, and copy drawing prompts."
+  zh: "装进 DSH 侧栏的本地衣橱：按主人和分类翻衣服、看大图与参考图、设「今天穿」、复制画图提示词。"
+icon: https://raw.githubusercontent.com/RedTiling/dsh--wardrobe/main/assets/icon-512.png
+tarball: https://github.com/RedTiling/dsh--wardrobe/releases/download/v1.0.0/dsh-xiaoman-wardrobe-1.0.0.tgz

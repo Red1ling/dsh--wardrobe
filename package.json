@@ -1,0 +1,59 @@
+{
+  "name": "dsh-xiaoman-wardrobe",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "小满的衣柜：在 DSH 侧栏打开的衣橱图库，按主人和分类翻衣服、看大图与参考图、设「今天穿」、复制画图提示词，也能自己添衣服。",
+  "keywords": ["dsh", "dsh-plugin", "cordis", "wardrobe", "outfit", "image-gallery"],
+  "author": "RedTiling",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RedTiling/dsh--wardrobe.git"
+  },
+  "homepage": "https://github.com/RedTiling/dsh--wardrobe#readme",
+  "bugs": {
+    "url": "https://github.com/RedTiling/dsh--wardrobe/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "thumbs.py",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets/icon-512.png",
+    "docs",
+    "LICENSE",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-locale": ">=0.4.0-rc.1 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-layout": ">=0.4.0-rc.1 <0.5.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.4.0-rc.1 <0.5.0-0"
+  }
+}
