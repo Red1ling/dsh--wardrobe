@@ -23,11 +23,11 @@ class HttpError extends Error {
 const bad = (message, status = 400) => new HttpError(status, message);
 const nowIso = () => new Date().toISOString();
 const slash = (p) => String(p).replace(/\\/g, '/');
-export const OWNER_DEFS = [
-  { id: 'xiaoman', name: '小满', en: 'Xiaoman' },
-  { id: 'feiyu', name: '菲语', en: 'Feiyu' },
-  { id: 'gege', name: '哥哥', en: 'Gege' },
-];
+// 主人（衣柜的使用者）不写死：默认一个 id 为 me 的主人，名字留空由界面按语言显示「我 / Me」，
+// 用户可以在面板里改名，也可以再加主人。
+export const DEFAULT_OWNER_ID = 'me';
+export const MAX_OWNERS = 8;
+const OWNER_ID_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
 
 export function apply(ctx, config = {}) {
   config = config || {};
@@ -41,39 +41,40 @@ export function apply(ctx, config = {}) {
     'python', 'python3', 'py',
   ].filter(Boolean);
 
-  // ---------- 多主人（小满 / 菲语 / 哥哥 共用一个衣柜） ----------
-  function ownerOf(it) { return (it && it.owner) || 'xiaoman'; }
+  // ---------- 主人（谁的衣服放在这个衣柜里） ----------
+  function ownerOf(it) { return (it && it.owner) || DEFAULT_OWNER_ID; }
   function ensureOwners(data) {
     if (!Array.isArray(data.owners)) data.owners = [];
-    for (const def of OWNER_DEFS) {
-      let o = data.owners.find((x) => x && x.id === def.id);
-      if (!o) { o = { id: def.id, name: def.name, en: def.en, current: '' }; data.owners.push(o); }
-      o.name = def.name; o.en = def.en;
+    data.owners = data.owners.filter((o) => o && typeof o === 'object' && typeof o.id === 'string' && o.id.trim());
+    if (!data.owners.length) data.owners.push({ id: DEFAULT_OWNER_ID, name: '', current: '' });
+    for (const o of data.owners) {
+      o.id = String(o.id).trim();
+      if (typeof o.name !== 'string') o.name = '';
       if (typeof o.current !== 'string') o.current = '';
+      delete o.en;
     }
+    const ids = new Set(data.owners.map((o) => o.id));
     for (const it of data.items) {
-      if (!it.owner || !OWNER_DEFS.some((o) => o.id === it.owner)) it.owner = 'xiaoman';
+      if (!it.owner || !ids.has(it.owner)) it.owner = data.owners[0].id;
     }
-    const xm = data.owners.find((o) => o.id === 'xiaoman');
-    // 旧数据只有顶层 current：第一次升级时把它当成小满的当前穿着
-    if (!xm.current && data.current) xm.current = data.current;
     for (const o of data.owners) {
       const owned = data.items.filter((it) => ownerOf(it) === o.id);
       if (!owned.some((it) => it.id === o.current)) o.current = owned[0]?.id || '';
     }
-    data.current = xm.current || '';
+    // 顶层 current 只保留一个镜像（第一个主人的当前穿着），方便外部脚本读取
+    data.current = data.owners[0].current || '';
     return data;
   }
-  function resolveOwner(data, input, fallback = 'xiaoman') {
-    if (!Array.isArray(data.owners)) ensureOwners(data);
+  function resolveOwner(data, input, fallback) {
+    if (!Array.isArray(data.owners) || !data.owners.length) ensureOwners(data);
     const k = String(input ?? '').trim();
     if (!k) {
-      const f = data.owners.find((o) => o.id === fallback) || data.owners[0];
+      const f = (fallback && data.owners.find((o) => o.id === fallback)) || data.owners[0];
       if (!f) throw bad('衣柜里还没有主人');
       return f;
     }
     const lower = k.toLowerCase();
-    const o = data.owners.find((x) => x.id === k || x.name === k || String(x.en || '').toLowerCase() === lower);
+    const o = data.owners.find((x) => x.id === k || x.id.toLowerCase() === lower || (x.name && x.name === k));
     if (!o) throw bad(`找不到主人：${k}`);
     return o;
   }
@@ -88,7 +89,7 @@ export function apply(ctx, config = {}) {
       version: 1,
       updatedAt: nowIso(),
       current: '',
-      owners: OWNER_DEFS.map((o) => ({ ...o, current: '' })),
+      owners: [{ id: DEFAULT_OWNER_ID, name: '', current: '' }],
       items: [],
     };
     ensureOwners(data);
@@ -158,7 +159,7 @@ export function apply(ctx, config = {}) {
       updatedAt: data.updatedAt || '',
       owner: owner.id,
       ownerName: owner.name,
-      owners: data.owners.map((o) => ({ id: o.id, name: o.name, en: o.en || '', current: o.current || '', count: data.items.filter((it) => ownerOf(it) === o.id).length })),
+      owners: data.owners.map((o) => ({ id: o.id, name: o.name, current: o.current || '', count: data.items.filter((it) => ownerOf(it) === o.id).length })),
       current: owner.current || '',
       currentName: cur ? cur.name : '',
       categories: categoriesOf(ownedAll),
@@ -221,9 +222,6 @@ export function apply(ctx, config = {}) {
     const data = readData();
     const it = findItem(data, key, opts.owner);
     const variant = opts.variant === 'original' ? 'original' : 'current';
-    const oid = ownerOf(it);
-    const isFeiyu = oid === 'feiyu';
-    const isGege = oid === 'gege';
     let text = variant === 'original' ? (it.originalPrompt || '') : (it.prompt || '');
     if (variant === 'current' && !text.trim()) {
       text = `画一张${it.name || '这套衣服'}的插画。${it.description || ''}`.trim();
@@ -233,13 +231,9 @@ export function apply(ctx, config = {}) {
       model: it.source?.model || 'doubao-seedream-5-0-flash-260915', size: it.source?.size || '1152x2048',
       references: (it.references || []).map((p) => resolveStored(p)),
       traits: it.traits || { earFins: false, tail: 'none' },
-      note: isFeiyu
-        ? '按菲语的角色设定整理：保留头顶两侧的鲸鱼鳍耳、头顶正中的细弯呆毛和身后的蓝鲸尾；服装以本套说明为准。可直接喂给火山方舟 seedream。'
-        : isGege
-          ? '按哥哥的参考形象整理：黑色短发、细黑框眼镜，普通人类耳朵，没有耳鳍也没有尾巴；服装以本套说明为准。可直接喂给火山方舟 seedream。'
-          : (variant === 'original'
-            ? '原稿逐字取自写真脚本，可能仍写着旧版的鳍耳要求（2026-12-19 前的版本）。'
-            : '按 2026-12-19 的默认规范整理：普通人类耳朵、不画耳鳍。可直接喂给火山方舟 seedream。'),
+      note: variant === 'original'
+        ? 'original 是保存时记录的原始稿，措辞可能已经过时；画新图请优先用 current。'
+        : '这是当前版提示词，可直接喂给火山方舟 seedream（或你惯用的出图模型）。',
     };
   }
 
@@ -250,7 +244,7 @@ export function apply(ctx, config = {}) {
     if (ownerOf(it) !== o.id) throw bad(`「${it.name}」不是${o.name}的衣服`);
     let changed = false;
     if (o.current !== it.id) { o.current = it.id; changed = true; }
-    if (o.id === 'xiaoman' && data.current !== it.id) { data.current = it.id; changed = true; }
+    if (o.id === data.owners[0].id && data.current !== it.id) { data.current = it.id; changed = true; }
     if (changed) writeData(data);
     return { ok: true, owner: { id: o.id, name: o.name }, current: { id: it.id, name: it.name }, message: `${o.name}今天穿：${it.name}`, savedAt: data.updatedAt };
   }
@@ -260,6 +254,47 @@ export function apply(ctx, config = {}) {
     if (typeof input === 'string') return input.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
     return [];
   }
+  function saveOwner(input = {}) {
+    const data = readData();
+    const action = String(input && input.action ? input.action : 'list').toLowerCase();
+    const listOf = () => data.owners.map((o) => ({ id: o.id, name: o.name, current: o.current || '', count: data.items.filter((it) => ownerOf(it) === o.id).length }));
+    if (action === 'list') return { ok: true, owners: listOf() };
+    if (action === 'add') {
+      if (data.owners.length >= MAX_OWNERS) throw bad(`最多只能有 ${MAX_OWNERS} 个主人`);
+      const name = String(input.name ?? '').trim();
+      if (name.length > 24) throw bad('主人名字太长了（最多 24 个字符）');
+      if (name && data.owners.some((o) => o.name === name)) throw bad(`已经有一个叫「${name}」的主人了`);
+      let id;
+      if (input.id && String(input.id).trim()) {
+        id = String(input.id).trim();
+        if (!OWNER_ID_RE.test(id)) throw bad('主人 id 只能用小写字母、数字、- 和 _，最多 32 个字符');
+        if (data.owners.some((o) => o.id === id)) throw bad(`主人 id 已存在：${id}`);
+      } else {
+        do { id = 'owner-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4); } while (data.owners.some((o) => o.id === id));
+      }
+      data.owners.push({ id, name, current: '' });
+      writeData(data);
+      return { ok: true, created: true, owner: { id, name, count: 0 }, owners: listOf() };
+    }
+    const target = resolveOwner(data, input.owner);
+    if (action === 'rename') {
+      const name = String(input.name ?? '').trim();
+      if (name.length > 24) throw bad('主人名字太长了（最多 24 个字符）');
+      if (name && data.owners.some((o) => o.id !== target.id && o.name === name)) throw bad(`已经有一个叫「${name}」的主人了`);
+      target.name = name;
+      writeData(data);
+      return { ok: true, owner: { id: target.id, name: target.name }, owners: listOf() };
+    }
+    if (action === 'remove') {
+      if (data.owners.length <= 1) throw bad('至少要留一个主人');
+      const owned = data.items.filter((it) => ownerOf(it) === target.id);
+      if (owned.length) throw bad(`${target.name || '这个主人'}名下还有 ${owned.length} 套衣服，先把它们删掉或搬到别的主人再删`);
+      data.owners = data.owners.filter((o) => o.id !== target.id);
+      writeData(data);
+      return { ok: true, removed: target.id, owners: listOf() };
+    }
+    throw bad(`不认识的主人操作：${action}`);
+  }
   function saveItem(input) {
     if (!input || typeof input !== 'object') throw bad('缺少要保存的衣服数据');
     const data = readData();
@@ -267,7 +302,7 @@ export function apply(ctx, config = {}) {
     const existingIdx = rawId ? data.items.findIndex((it) => it.id === rawId) : -1;
     const isNew = existingIdx < 0;
     const now = nowIso();
-    const newOwner = isNew ? resolveOwner(data, input.owner, 'xiaoman').id : '';
+    const newOwner = isNew ? resolveOwner(data, input.owner).id : '';
     let item;
     if (isNew) {
       let id = rawId;
@@ -336,10 +371,6 @@ export function apply(ctx, config = {}) {
       if (!TAILS.has(tail)) throw bad('尾巴选项只能是 none / optional / present');
       item.traits.tail = tail;
     }
-    // 本体特征由归属决定：菲语保留鳍耳/尾巴；哥哥按参考形象是人类，两者都固定关闭。
-    if (ownerOf(item) === 'feiyu') { item.traits.earFins = true; item.traits.tail = 'present'; }
-    if (ownerOf(item) === 'gege') { item.traits.earFins = false; item.traits.tail = 'none'; }
-    if (has('occasion') || true) { /* noop, keeps shape explicit */ }
     item.updatedAt = now;
     const warnings = regenerateThumbs(item);
     if (isNew) {
@@ -393,6 +424,14 @@ export function apply(ctx, config = {}) {
       if (p === '/api/items' && method === 'POST') {
         const body = await readBody(req); const out = saveItem(body.item || body); return sendJson(res, 200, { ...out, state: getState(out.item && out.item.owner) });
       }
+      if (p === '/api/owners' && method === 'POST') {
+        const body = await readBody(req);
+        const out = saveOwner(body);
+        const fresh = readData();
+        const wanted = out && out.owner && out.owner.id ? out.owner.id : '';
+        const alive = wanted && fresh.owners.some((o) => o.id === wanted) ? wanted : undefined;
+        return sendJson(res, 200, { ...out, state: stateOf(fresh, alive) });
+      }
       let m;
       if (method === 'GET' || method === 'HEAD') {
         if ((m = p.match(/^\/media\/thumb\/([a-z0-9_-]+)$/))) {
@@ -431,8 +470,8 @@ export function apply(ctx, config = {}) {
   const tools = [
     {
       name: 'wardrobe_list',
-      description: '列出衣柜里的衣服（小满、菲语和哥哥共用），可按主人、分类或关键词筛选。返回各自当前穿着与每套的 id、主人、中文名、分类、场合、简介、标签、缩略图。',
-      parameters: { type: 'object', properties: { owner: { type: 'string', description: '只看谁的衣服：小满 / 菲语 / 哥哥（或 xiaoman / feiyu / gege）；不传列出全部' }, category: { type: 'string', description: '按分类筛选，如 日常、女仆、校服、职业、婚纱礼服、古风戏服、cos、睡衣、季节装、居家' }, query: { type: 'string', description: '在名称、描述、标签、场合里搜索的关键词' } }, additionalProperties: false },
+      description: '列出衣柜里的衣服（可有多位主人共用一个衣柜），可按主人、分类或关键词筛选。返回各自当前穿着与每套的 id、主人、名称、分类、场合、简介、标签、缩略图。',
+      parameters: { type: 'object', properties: { owner: { type: 'string', description: '只看谁的衣服：主人名字或 id；不传列出全部' }, category: { type: 'string', description: '按分类筛选，如 日常、女仆、校服、职业、婚纱礼服、古风戏服、cos、睡衣、季节装、居家' }, query: { type: 'string', description: '在名称、描述、标签、场合里搜索的关键词' } }, additionalProperties: false },
       output: { schema: objSchema, render: textRender },
       async execute(args = {}) {
         const data = readData();
@@ -444,7 +483,7 @@ export function apply(ctx, config = {}) {
           const q = String(args.query).trim().toLowerCase();
           items = items.filter((it) => [it.id, it.name, it.category, it.occasion, it.description, ...(it.tags || [])].join(' ').toLowerCase().includes(q));
         }
-        const curOwner = scopedOwner || resolveOwner(data, 'xiaoman');
+        const curOwner = scopedOwner || resolveOwner(data);
         const cur = ownerItems.find((it) => it.id === ownerCurrent(data, curOwner.id));
         return {
           ok: true,
@@ -460,7 +499,7 @@ export function apply(ctx, config = {}) {
     {
       name: 'wardrobe_get',
       description: '取一套衣服的详情：描述、主人、成图路径、参考图路径（绝对路径）、tags、耳鳍/尾巴设定、原稿出处，以及当前可用的 prompt。',
-      parameters: { type: 'object', properties: { id: { type: 'string', description: '衣服 id（也可传中文名）' }, owner: { type: 'string', description: '可选：小满 / 菲语 / 哥哥（或 xiaoman / feiyu / gege），同名时用来区分' } }, required: ['id'], additionalProperties: false },
+      parameters: { type: 'object', properties: { id: { type: 'string', description: '衣服 id（也可传名称）' }, owner: { type: 'string', description: '可选：主人名字或 id，同名时用来区分' } }, required: ['id'], additionalProperties: false },
       output: { schema: objSchema, render: textRender },
       async execute(args = {}) {
         const data = readData();
@@ -475,27 +514,34 @@ export function apply(ctx, config = {}) {
     },
     {
       name: 'wardrobe_prompt',
-      description: '把一套衣服的 prompt 渲染出来（中文自然语言，火山方舟 seedream 用）。默认返回按 2026-12-19 规范整理过的当前版（小满为普通人类耳朵）；variant="original" 可看写真脚本里的旧原稿。',
-      parameters: { type: 'object', properties: { id: { type: 'string', description: '衣服 id（也可传中文名）' }, variant: { type: 'string', enum: ['current', 'original'], description: 'current=当前版（默认），original=旧原稿' }, owner: { type: 'string', description: '可选：小满 / 菲语 / 哥哥（或 xiaoman / feiyu / gege）' } }, required: ['id'], additionalProperties: false },
+      description: '把一套衣服的 prompt 渲染出来（中文自然语言，火山方舟 seedream 用）。默认返回整理过的当前版；variant="original" 可看当初保存时记录的原始稿。',
+      parameters: { type: 'object', properties: { id: { type: 'string', description: '衣服 id（也可传名称）' }, variant: { type: 'string', enum: ['current', 'original'], description: 'current=当前版（默认），original=旧原稿' }, owner: { type: 'string', description: '可选：主人名字或 id' } }, required: ['id'], additionalProperties: false },
       output: { schema: objSchema, render: textRender },
       async execute(args = {}) { return renderPrompt(args.id, { variant: args.variant || 'current', owner: args.owner }); },
     },
     {
       name: 'wardrobe_set_current',
-      description: '把某套衣服设为「今天穿」并持久化到 wardrobe.json；每个主人（小满 / 菲语 / 哥哥）各记各的今天穿什么，界面顶部会同步显示。',
-      parameters: { type: 'object', properties: { id: { type: 'string', description: '衣服 id（也可传中文名）' }, owner: { type: 'string', description: '可选：小满 / 菲语 / 哥哥（或 xiaoman / feiyu / gege）；不传按衣服自己的主人' } }, required: ['id'], additionalProperties: false },
+      description: '把某套衣服设为「今天穿」并持久化到 wardrobe.json；每位主人各记各的今天穿什么，界面顶部会同步显示。',
+      parameters: { type: 'object', properties: { id: { type: 'string', description: '衣服 id（也可传名称）' }, owner: { type: 'string', description: '可选：主人名字或 id；不传按衣服自己的主人' } }, required: ['id'], additionalProperties: false },
       output: { schema: objSchema, render: textRender },
       async execute(args = {}) { return setCurrent(args.id, args.owner); },
     },
     {
       name: 'wardrobe_save',
-      description: '新增或编辑衣柜条目。不传 id（或 id 不存在）为新增，会生成缩略图；传已有 id 为编辑，只更新给出的字段。owner 指定归属（小满 / 菲语 / 哥哥，新增默认小满，编辑不传保持原样）。成图和参考图是这台电脑上的文件路径。',
-      parameters: { type: 'object', properties: { id: { type: 'string', description: '已有条目 id 表示编辑；新增可省略' }, owner: { type: 'string', description: '归属：小满 / 菲语 / 哥哥（或 xiaoman / feiyu / gege）；新增不传默认小满' }, name: { type: 'string' }, category: { type: 'string' }, occasion: { type: 'string' }, description: { type: 'string' }, prompt: { type: 'string' }, image: { type: 'string', description: '成图文件绝对路径' }, references: { type: 'array', items: { type: 'string' } }, tags: { type: 'array', items: { type: 'string' } }, tail: { type: 'string', enum: ['none', 'optional', 'present'] }, earFins: { type: 'boolean' } }, additionalProperties: false },
+      description: '新增或编辑衣柜条目。不传 id（或 id 不存在）为新增，会生成缩略图；传已有 id 为编辑，只更新给出的字段。owner 指定归属（主人名字或 id，新增默认第一个主人，编辑不传保持原样）。成图和参考图是这台电脑上的文件路径。',
+      parameters: { type: 'object', properties: { id: { type: 'string', description: '已有条目 id 表示编辑；新增可省略' }, owner: { type: 'string', description: '归属：主人名字或 id；新增不传默认第一个主人' }, name: { type: 'string' }, category: { type: 'string' }, occasion: { type: 'string' }, description: { type: 'string' }, prompt: { type: 'string' }, image: { type: 'string', description: '成图文件绝对路径' }, references: { type: 'array', items: { type: 'string' } }, tags: { type: 'array', items: { type: 'string' } }, tail: { type: 'string', enum: ['none', 'optional', 'present'] }, earFins: { type: 'boolean' } }, additionalProperties: false },
       output: { schema: objSchema, render: textRender },
       async execute(args = {}) {
         // 工具里 id 不存在时按「新增并指定 id」处理；编辑仅当 id 已存在。
         return saveItem(args);
       },
+    },
+    {
+      name: 'wardrobe_owners',
+      description: '管理衣柜的主人：list 列出；add 新增（给 name）；rename 改名（给 owner 和 name）；remove 删除（给 owner；该主人名下还有衣服时会被拒绝）。',
+      parameters: { type: 'object', properties: { action: { type: 'string', enum: ['list', 'add', 'rename', 'remove'], description: '要做什么，默认 list' }, owner: { type: 'string', description: '主人的名字或 id（rename / remove 用）' }, name: { type: 'string', description: '新名字（add / rename 用）' }, id: { type: 'string', description: '可选：自定主人 id（小写字母、数字、- 和 _）' } }, required: ['action'], additionalProperties: false },
+      output: { schema: objSchema, render: textRender },
+      async execute(args = {}) { return saveOwner(args); },
     },
   ];
   for (const tool of tools) {

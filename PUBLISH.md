@@ -4,7 +4,7 @@
 
 ## 需要先确认
 
-- GitHub 账号和仓库名。当前元数据按 `RedTiling/dsh--wardrobe` 写好。
+- GitHub 账号和仓库名。当前元数据按 `Red1ling/dsh--wardrobe` 写好。
 - 如果实际不是这个地址，改这三处：
   - `package.json` 的 `repository` / `homepage` / `bugs`
   - `docs/market-entry.yml` 的 `url` / `name`
@@ -18,7 +18,7 @@ git init
 git add .
 git commit -m "release: dsh-xiaoman-wardrobe 1.0.0"
 git branch -M main
-git remote add origin https://github.com/RedTiling/dsh--wardrobe.git
+git remote add origin https://github.com/Red1ling/dsh--wardrobe.git
 git push -u origin main
 ```
 
@@ -60,7 +60,7 @@ git push origin v1.0.0
 把 `docs/market-entry.yml` 的内容保存成：
 
 ```text
-data/plugins/RedTiling__dsh--wardrobe.yml
+data/plugins/Red1ling__dsh--wardrobe.yml
 ```
 
 然后向 `awesome-dsh-plugin` 提交 PR。一个 PR 最多 3 条，category 用 `ui`。

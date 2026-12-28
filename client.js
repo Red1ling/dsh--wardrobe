@@ -11,24 +11,28 @@ window.__ModuleLoader__.load({
     const ROUTE = '/xiaoman-wardrobe';
     const ZH = {
       'panel.title': '小满的衣柜',
-      'hero.eyebrow': 'XIAOMAN · WARDROBE',
-      'hero.title': '小满的衣柜',
-      'hero.subtitle': '今晚想穿哪一件？翻开衣柜慢慢挑。',
-      'hero.artNotice': '成图是历史定稿素材，部分还带着旧版鳍耳；画新图请以「当前版」提示词为准。',
-      'hero.artNoticeFeiyu': '这些是菲语已经画好的成图；鲸鱼鳍耳、头顶那根细弯呆毛和蓝鲸尾是她的本体特征，画新图时都要保留。',
-      'hero.artNoticeGege': '这些是照哥哥的参考形象画的穿搭稿：黑色短发、细黑框眼镜是认人的特征，画新图时保留。',
-      'hero.today': '今天穿：',
-      'hero.none': '还没挑好',
-      'hero.add': '添一件',
-      'owner.label': '谁的衣柜',
-      'hero.eyebrowFeiyu': 'FEIYU · WARDROBE',
-      'hero.titleFeiyu': '菲语的衣柜',
-      'hero.subtitleFeiyu': '今天想穿哪一件？慢慢挑。',
-      'hero.todayFeiyu': '菲语今天穿：',
-      'hero.eyebrowGege': 'GEGE · WARDROBE',
-      'hero.titleGege': '哥哥的衣柜',
-      'hero.subtitleGege': '今天穿哪一套？慢慢挑。',
-      'hero.todayGege': '哥哥今天穿：',
+    'hero.eyebrow': 'WARDROBE',
+    'hero.titleDefault': '我的衣柜',
+    'hero.titleNamed': '{name}的衣柜',
+    'hero.subtitle': '今晚想穿哪一件？翻开衣柜慢慢挑。',
+    'hero.today': '今天穿：',
+    'hero.todayNamed': '{name}今天穿：',
+    'hero.none': '还没挑好',
+    'hero.add': '添一件',
+    'owner.label': '谁的衣柜',
+    'owner.defaultName': '我',
+    'owner.manage': '管理主人',
+    'owner.dialogTitle': '衣柜里的主人',
+    'owner.dialogSub': '可以给衣柜加几位主人，各自记各自今天穿什么。',
+    'owner.namePh': '名字（留空就显示「我」）',
+    'owner.add': '添加',
+    'owner.rename': '保存名字',
+    'owner.remove': '删除',
+    'owner.hint': '删除主人前，要先把名下的衣服清空或搬走。',
+    'owner.empty': '还没有主人，先加一位。',
+    'owner.toastAdded': '加了一位主人',
+    'owner.toastRenamed': '名字改好了',
+    'owner.toastRemoved': '这位主人删掉了',
       'edit.owner': '属于谁',
       'filters.all': '全部',
       'search.placeholder': '找找看…「夜航」「睡衣」「橘猫」',
@@ -50,11 +54,6 @@ window.__ModuleLoader__.load({
       'detail.openOriginal': '原图 ↗',
       'detail.traits': '画图设定（当前提示词）',
       'detail.traitsHint': '这几枚标签说的是现在画画的要求，不是对历史成图的标注——旧图可能还是当初的造型。',
-      'detail.feiyu.ears': '鲸鱼鳍耳（角色本体，固定保留）',
-      'detail.feiyu.tail': '蓝鲸尾（角色本体，固定保留）',
-      'detail.feiyu.traitsHint': '鳍耳、头顶细弯呆毛和蓝鲸尾是菲语的本体特征，画她时要保留。',
-      'detail.gege.face': '黑短发 · 细黑框眼镜（固定保留）',
-      'detail.gege.traitsHint': '这几套照哥哥的参考形象画：黑色短发、细黑框眼镜，普通人类耳朵，没有耳鳍也没有尾巴。',
       'detail.tags': '标签',
       'detail.ears': '耳鳍',
       'detail.ears.none': '不画，普通人类耳朵',
@@ -90,9 +89,6 @@ window.__ModuleLoader__.load({
       'prompt.copyFail': '复制失败，请手动全选',
       'prompt.originalWarn': '这是写真脚本里的旧稿，可能还要求画鳍耳或旧发型，只供对照。想按现在的设定画，请切回「当前版」。',
       'prompt.artWarn': '成图和参考图是已有素材，可能仍带旧版造型；新生成以这份当前版提示词为准。',
-      'prompt.artWarnFeiyu': '成图和参考图是菲语已有的素材；新生成时，鲸鱼鳍耳、头顶呆毛和蓝鲸尾这些本体特征要保留。',
-      'prompt.artWarnGege': '成图和参考图是哥哥已有的设计稿；新生成时保持黑色短发、细黑框眼镜和参考图里的长相气质。',
-      'prompt.originalWarnGege': '这是保存时录入的原始提示词，与当前版相同，可以直接照着画。',
       'prompt.close': '关闭',
       'prompt.loading': '正在取提示词…',
       'prompt.noOriginal': '这套没有单独保留的旧原稿。',
@@ -118,8 +114,6 @@ window.__ModuleLoader__.load({
       'edit.tags': '标签（逗号或空格分开）',
       'edit.tagsPh': '定稿 日常 秋天',
       'edit.ears': '带耳鳍（旧版造型；默认不勾，按普通人类耳朵画）',
-      'edit.earsFeiyu': '保留鲸鱼鳍耳（菲语本体）',
-      'edit.earsGege': '普通人类耳朵（哥哥固定）',
       'edit.tail': '尾巴',
       'edit.tail.none': '不画 / 没有',
       'edit.tail.optional': '可选，画不好可以省',
@@ -141,24 +135,28 @@ window.__ModuleLoader__.load({
     };
     const EN = {
       'panel.title': "Xiaoman's Wardrobe",
-      'hero.eyebrow': 'XIAOMAN · WARDROBE',
-      'hero.title': "Xiaoman's Wardrobe",
-      'hero.subtitle': 'What shall we wear tonight? Take your time.',
-      'hero.artNotice': 'These are historical final artworks; some still have the old fin ears. Use the Current prompt to draw the new canon.',
-      'hero.artNoticeFeiyu': 'These are Feiyu’s already-drawn looks. Her whale-fin ears, the thin curved ahoge on top and her blue whale tail are canon features — keep them when drawing new art.',
-      'hero.artNoticeGege': 'These looks were drawn for Gege. His short black hair and thin black-frame glasses are part of his recognizable look — keep them when drawing new art.',
-      'hero.today': 'Wearing today: ',
-      'hero.none': 'Not picked yet',
-      'hero.add': 'Add look',
-      'owner.label': 'Whose wardrobe',
-      'hero.eyebrowFeiyu': 'FEIYU · WARDROBE',
-      'hero.titleFeiyu': "Feiyu's Wardrobe",
-      'hero.subtitleFeiyu': 'What would you like to wear today? Take your time.',
-      'hero.todayFeiyu': 'Feiyu wears today: ',
-      'hero.eyebrowGege': 'GEGE · WARDROBE',
-      'hero.titleGege': "Gege's Wardrobe",
-      'hero.subtitleGege': 'Pick today’s look — take your time.',
-      'hero.todayGege': 'Gege wears today: ',
+    'hero.eyebrow': 'WARDROBE',
+    'hero.titleDefault': 'My Wardrobe',
+    'hero.titleNamed': "{name}'s Wardrobe",
+    'hero.subtitle': 'What shall we wear tonight? Take your time.',
+    'hero.today': 'Wearing today: ',
+    'hero.todayNamed': '{name} wears today: ',
+    'hero.none': 'Not picked yet',
+    'hero.add': 'Add look',
+    'owner.label': 'Whose wardrobe',
+    'owner.defaultName': 'Me',
+    'owner.manage': 'Manage owners',
+    'owner.dialogTitle': 'Wardrobe owners',
+    'owner.dialogSub': 'Add a few people; each one remembers what they are wearing today.',
+    'owner.namePh': 'Name (leave empty to show “Me”)',
+    'owner.add': 'Add',
+    'owner.rename': 'Save name',
+    'owner.remove': 'Remove',
+    'owner.hint': 'Before removing an owner, empty their looks or move them to someone else.',
+    'owner.empty': 'No owner yet — add one first.',
+    'owner.toastAdded': 'Owner added',
+    'owner.toastRenamed': 'Name saved',
+    'owner.toastRemoved': 'Owner removed',
       'edit.owner': 'Belongs to',
       'filters.all': 'All',
       'search.placeholder': 'Search… "night", "pajama", "cat"',
@@ -180,11 +178,6 @@ window.__ModuleLoader__.load({
       'detail.openOriginal': 'Original ↗',
       'detail.traits': 'Drawing spec (current prompt)',
       'detail.traitsHint': 'These pills describe what to draw now, not labels for the historical artwork, which may still show the old look.',
-      'detail.feiyu.ears': 'Whale-fin ears (canon feature, always keep)',
-      'detail.feiyu.tail': 'Blue whale tail (canon feature, always keep)',
-      'detail.feiyu.traitsHint': 'Fin ears, the thin curved ahoge on top and the blue whale tail are Feiyu’s canon features — keep them when drawing her.',
-      'detail.gege.face': 'Short black hair · thin black-frame glasses (always keep)',
-      'detail.gege.traitsHint': 'These looks follow Gege’s reference: short black hair, thin black-frame glasses, ordinary human ears, no fin ears and no tail.',
       'detail.tags': 'Tags',
       'detail.ears': 'Ear fins',
       'detail.ears.none': 'Not drawn; ordinary human ears',
@@ -220,9 +213,6 @@ window.__ModuleLoader__.load({
       'prompt.copyFail': 'Copy failed; select manually',
       'prompt.originalWarn': 'This is the old script draft. It may still ask for fin ears or the old hairstyle; for reference only. Switch back to Current to draw with today’s canon.',
       'prompt.artWarn': 'The artwork and references are existing assets and may show the old look. New generations follow this Current prompt.',
-      'prompt.artWarnFeiyu': 'The artwork and references are Feiyu’s existing assets. For new generations, keep her canon features: whale-fin ears, the ahoge on top and the blue whale tail.',
-      'prompt.artWarnGege': 'The artwork and references are Gege’s existing design drafts. For new generations, keep the short black hair, thin black-frame glasses and the face from the reference.',
-      'prompt.originalWarnGege': 'This is the original prompt stored with the look, identical to Current. Safe to draw from.',
       'prompt.close': 'Close',
       'prompt.loading': 'Fetching prompt…',
       'prompt.noOriginal': 'No separate legacy draft is stored for this look.',
@@ -248,8 +238,6 @@ window.__ModuleLoader__.load({
       'edit.tags': 'Tags (comma or space separated)',
       'edit.tagsPh': 'final daily autumn',
       'edit.ears': 'Fin ears (legacy look; leave unchecked for ordinary human ears)',
-      'edit.earsFeiyu': 'Keep whale-fin ears (Feiyu canon)',
-      'edit.earsGege': 'Ordinary human ears (fixed for Gege)',
       'edit.tail': 'Tail',
       'edit.tail.none': 'Not drawn / none',
       'edit.tail.optional': 'Optional; may be omitted',
@@ -314,7 +302,6 @@ window.__ModuleLoader__.load({
 .xmw-star{font-size:12px;letter-spacing:0}
 .xmw-title{margin:7px 0 6px;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:.6px;color:var(--dsw-alias-label-primary)}
 .xmw-sub{margin:0;font-size:13.5px;color:var(--dsw-alias-label-secondary)}
-.xmw-artnotice{margin:9px 0 0;display:inline-block;max-width:100%;font-size:12px;line-height:1.65;padding:4px 11px;border-radius:10px;color:var(--dsw-alias-label-primary);background:color-mix(in srgb,#f0b35a 13%,var(--dsw-alias-bg-layer-1));border:1px solid color-mix(in srgb,#f0b35a 36%,transparent)}
 .xmw-hero-actions{position:relative;z-index:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:100%}
 .xmw-today{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;min-height:56px;max-width:100%;border-radius:999px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 84%,transparent);border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 24%,var(--dsw-alias-border-subtle));box-shadow:0 6px 20px rgba(0,0,0,.08);backdrop-filter:blur(8px)}
 .xmw-today-thumb{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 18%;flex:none;border:2px solid color-mix(in srgb,var(--dsw-alias-bg-base) 78%,transparent);background:var(--dsw-alias-bg-layer-2);box-shadow:0 2px 6px rgba(0,0,0,.16)}
@@ -333,8 +320,14 @@ window.__ModuleLoader__.load({
 .xmw-owner-dot{font-size:13px;line-height:1}
 .xmw-owner-count{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(127,145,180,.18);opacity:.9}
 .xmw-owner-btn.is-active .xmw-owner-count{background:rgba(255,255,255,.2)}
-.xmw-root.xmw-theme-feiyu .xmw-btn-add,.xmw-root.xmw-theme-feiyu .xmw-owner-btn.is-active,.xmw-root.xmw-theme-feiyu .xmw-chip.is-active{background:linear-gradient(135deg,#2e8fa3,#1c5876)}
-.xmw-root.xmw-theme-gege .xmw-btn-add,.xmw-root.xmw-theme-gege .xmw-owner-btn.is-active,.xmw-root.xmw-theme-gege .xmw-chip.is-active{background:linear-gradient(135deg,#b16a3c,#7a4426)}
+.xmw-owner-manage{color:var(--dsw-alias-label-secondary)}
+.xmw-owner-manage:hover{color:var(--dsw-alias-label-primary)}
+.xmw-ownerrows{display:flex;flex-direction:column;gap:8px}
+.xmw-ownerrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-subtle)}
+.xmw-ownerrow .xmw-input{height:36px}
+.xmw-ownercount{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(127,145,180,.18);color:var(--dsw-alias-label-secondary)}
+.xmw-owneradd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.xmw-owneradd .xmw-input{height:38px}
 .xmw-toolbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px 16px;padding:16px 32px 12px;flex-wrap:wrap}
 .xmw-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
 .xmw-chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease;white-space:nowrap}
@@ -445,6 +438,7 @@ window.__ModuleLoader__.load({
 .xmw-dialog-foot{padding:16px 26px 22px;display:flex;justify-content:flex-end;gap:10px;flex:none;flex-wrap:wrap}
 .xmw-dialog-foot .xmw-primary{min-width:116px;height:42px}
 .xmw-dialog-foot .xmw-ghost{height:42px}
+.xmw-primary.is-small,.xmw-ghost.is-small{height:34px;padding:0 13px;font-size:12.5px;border-radius:999px}
 .xmw-tabs{display:inline-flex;padding:3px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-subtle);align-self:flex-start;gap:2px;max-width:100%;flex-wrap:wrap}
 .xmw-tab{height:30px;padding:0 13px;border:none;border-radius:999px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
 .xmw-tab:hover{color:var(--dsw-alias-label-primary)}
@@ -585,9 +579,9 @@ window.__ModuleLoader__.load({
               ? h('pre', { className: 'xmw-prompt-text', tabIndex: 0 }, promptText)
               : h('div', { className: 'xmw-empty', style: { padding: '28px 16px' } }, h('p', null, variant === 'original' ? t('prompt.noOriginal') : t('prompt.empty')))) : null,
             !loading && !error && promptText.trim() && data ? [
-              isOriginal ? h('div', { key: 'legacy-warning', className: 'xmw-prompt-note is-warning', role: 'note' }, h('b', null, '✦'), h('span', null, t(data && data.owner === 'gege' ? 'prompt.originalWarnGege' : 'prompt.originalWarn'))) : null,
+            isOriginal ? h('div', { key: 'legacy-warning', className: 'xmw-prompt-note is-warning', role: 'note' }, h('b', null, '✦'), h('span', null, t('prompt.originalWarn'))) : null,
               data.note ? h('div', { key: 'server-note', className: 'xmw-prompt-note' }, h('b', null, '✦'), h('span', null, data.note)) : null,
-              !isOriginal ? h('div', { key: 'art-note', className: 'xmw-prompt-note' }, h('b', null, '✦'), h('span', null, t(data && data.owner === 'feiyu' ? 'prompt.artWarnFeiyu' : data && data.owner === 'gege' ? 'prompt.artWarnGege' : 'prompt.artWarn'))) : null
+            !isOriginal ? h('div', { key: 'art-note', className: 'xmw-prompt-note' }, h('b', null, '✦'), h('span', null, t('prompt.artWarn'))) : null
             ] : null
           ),
           h('div', { className: 'xmw-dialog-foot' },
@@ -602,13 +596,13 @@ window.__ModuleLoader__.load({
     const DIALOG_FORM_ID = 'xmw-edit-form';
     function EditDialog({ t, target, categories, owners, onClose, onSaved }) {
       const item = target.mode === 'edit' ? target.item : null;
-      const ownerOptions = (owners && owners.length ? owners : [{ id: 'xiaoman', name: '小满' }, { id: 'feiyu', name: '菲语' }, { id: 'gege', name: '哥哥' }]);
+      const ownerOptions = (owners && owners.length ? owners : [{ id: 'me', name: '' }]).map((o) => ({ id: o.id, name: o.name || t('owner.defaultName') }));
       const [form, setForm] = useState(() => item ? {
-        owner: item.owner || 'xiaoman', name: item.name || '', category: item.category || '', occasion: item.occasion || '', description: item.description || '',
+        owner: item.owner || '', name: item.name || '', category: item.category || '', occasion: item.occasion || '', description: item.description || '',
         prompt: item.prompt || '', image: item.image || '', references: (item.references || []).join('\n'),
         tags: (item.tags || []).join(' '), earFins: !!(item.traits && item.traits.earFins), tail: (item.traits && item.traits.tail) || 'none',
       } : {
-        owner: target.owner || 'xiaoman', name: '', category: target.category || '日常', occasion: '', description: '', prompt: '', image: '', references: '', tags: '', earFins: target.owner === 'feiyu', tail: target.owner === 'feiyu' ? 'present' : 'none',
+        owner: target.owner || (ownerOptions[0] && ownerOptions[0].id) || '', name: '', category: target.category || '日常', occasion: '', description: '', prompt: '', image: '', references: '', tags: '', earFins: false, tail: 'none',
       });
       const [saving, setSaving] = useState(false);
       const [error, setError] = useState('');
@@ -618,7 +612,7 @@ window.__ModuleLoader__.load({
       };
       const setOwner = (e) => {
         const v = e.target.value;
-        setForm((f) => ({ ...f, owner: v, ...(item ? {} : { earFins: v === 'feiyu', tail: v === 'feiyu' ? 'present' : 'none' }) }));
+        setForm((f) => ({ ...f, owner: v }));
       };
       async function submit(e) {
         if (e) e.preventDefault();
@@ -631,8 +625,8 @@ window.__ModuleLoader__.load({
           prompt: form.prompt.trim(), image: form.image.trim(),
           references: form.references.split(/\r?\n/).map((s) => s.trim()).filter(Boolean),
           tags: form.tags.split(/[,，、\s]+/).map((s) => s.trim()).filter(Boolean),
-          earFins: form.owner === 'feiyu' ? true : form.owner === 'gege' ? false : !!form.earFins,
-          tail: form.owner === 'feiyu' ? 'present' : form.owner === 'gege' ? 'none' : form.tail,
+          earFins: !!form.earFins,
+          tail: form.tail,
         };
         if (item) payload.id = item.id;
         try {
@@ -678,12 +672,12 @@ window.__ModuleLoader__.load({
                 h('input', { className: 'xmw-input', type: 'text', value: form.tags, onChange: set('tags'), placeholder: t('edit.tagsPh'), disabled: saving })),
               h('div', { className: 'xmw-form-row' },
                 h('label', { className: 'xmw-field xmw-field-grow' }, h('span', { className: 'xmw-label' }, t('edit.tail')),
-                  h('select', { className: 'xmw-select', value: form.owner === 'feiyu' ? 'present' : form.owner === 'gege' ? 'none' : form.tail, onChange: set('tail'), disabled: saving || form.owner === 'feiyu' || form.owner === 'gege' },
+                  h('select', { className: 'xmw-select', value: form.tail, onChange: set('tail'), disabled: saving },
                     h('option', { value: 'none' }, t('edit.tail.none')),
                     h('option', { value: 'optional' }, t('edit.tail.optional')),
                     h('option', { value: 'present' }, t('edit.tail.present'))
                   )),
-                h('label', { className: 'xmw-check' }, h('input', { type: 'checkbox', checked: form.owner === 'feiyu' ? true : form.owner === 'gege' ? false : form.earFins, onChange: set('earFins'), disabled: saving || form.owner === 'feiyu' || form.owner === 'gege' }), h('span', null, t(form.owner === 'feiyu' ? 'edit.earsFeiyu' : form.owner === 'gege' ? 'edit.earsGege' : 'edit.ears')))
+                h('label', { className: 'xmw-check' }, h('input', { type: 'checkbox', checked: !!form.earFins, onChange: set('earFins'), disabled: saving }), h('span', null, t('edit.ears')))
               ),
               h('div', { className: 'xmw-form-hint' }, t('edit.hint')),
               error ? h('div', { className: 'xmw-form-error', role: 'alert' }, error) : null
@@ -697,11 +691,77 @@ window.__ModuleLoader__.load({
       );
     }
 
+    // ---------------- 主人管理 ----------------
+    function OwnerDialog({ t, owners, onClose, onChanged, onToast }) {
+      const list = Array.isArray(owners) ? owners : [];
+      const [drafts, setDrafts] = useState(() => { const m = {}; for (const o of list) m[o.id] = o.name || ''; return m; });
+      const [newName, setNewName] = useState('');
+      const [busy, setBusy] = useState('');
+      const [error, setError] = useState('');
+      async function call(payload, toastKey) {
+        if (busy) return;
+        setBusy(payload.action);
+        setError('');
+        try {
+          const r = await fetch(`${ROUTE}/api/owners`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          let j; try { j = await r.json(); } catch { throw new Error('HTTP ' + r.status); }
+          if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
+          if (j.state && typeof onChanged === 'function') onChanged(j.state);
+          if (payload.action === 'add') setNewName('');
+          if (payload.action === 'rename' && j.owner) setDrafts((d) => ({ ...d, [j.owner.id]: j.owner.name || '' }));
+          if (toastKey && typeof onToast === 'function') onToast({ kind: 'ok', text: t(toastKey) });
+        } catch (err) { setError(err && err.message ? err.message : String(err)); }
+        finally { setBusy(''); }
+      }
+      const closeOnBackdrop = (e) => { if (e.target === e.currentTarget && !busy) onClose(); };
+      const title = t('owner.dialogTitle');
+      return h('div', { className: 'xmw-overlay is-top', onMouseDown: closeOnBackdrop },
+        h('div', { className: 'xmw-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+          h('button', { type: 'button', className: 'xmw-modal-x', onClick: () => { if (!busy) onClose(); }, 'aria-label': t('detail.close') }, '✕'),
+          h('div', { className: 'xmw-dialog-head' },
+            h('div', { className: 'xmw-dialog-eyebrow' }, h('span', { className: 'xmw-star' }, '✦'), t('owner.label')),
+            h('h2', { className: 'xmw-dialog-title' }, title),
+            h('p', { className: 'xmw-dialog-sub' }, t('owner.dialogSub'))
+          ),
+          h('div', { className: 'xmw-dialog-body' },
+            h('div', { className: 'xmw-ownerrows' },
+              ...(list.length
+                ? list.map((o) => h('div', { key: o.id, className: 'xmw-ownerrow' },
+                  h('input', {
+                    className: 'xmw-input', type: 'text', value: drafts[o.id] ?? '', placeholder: t('owner.namePh'), maxLength: 24, disabled: !!busy,
+                    onChange: (e) => { const v = e.target.value; setDrafts((d) => ({ ...d, [o.id]: v })); },
+                    onKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); call({ action: 'rename', owner: o.id, name: (drafts[o.id] || '').trim() }, 'owner.toastRenamed'); } },
+                  }),
+                  h('span', { className: 'xmw-ownercount' }, o.count || 0),
+                  h('button', { type: 'button', className: 'xmw-ghost is-small', disabled: !!busy || (drafts[o.id] ?? '') === (o.name || ''), onClick: () => call({ action: 'rename', owner: o.id, name: (drafts[o.id] || '').trim() }, 'owner.toastRenamed') }, t('owner.rename')),
+                  h('button', { type: 'button', className: 'xmw-ghost is-small', disabled: !!busy || list.length <= 1, onClick: () => call({ action: 'remove', owner: o.id }, 'owner.toastRemoved') }, t('owner.remove'))
+                ))
+                : h('p', { className: 'xmw-hint' }, t('owner.empty'))
+              )
+            ),
+            h('div', { className: 'xmw-owneradd' },
+              h('input', {
+                className: 'xmw-input', type: 'text', value: newName, placeholder: t('owner.namePh'), maxLength: 24, disabled: !!busy,
+                onChange: (e) => setNewName(e.target.value),
+                onKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); call({ action: 'add', name: newName.trim() }, 'owner.toastAdded'); } },
+              }),
+              h('button', { type: 'button', className: 'xmw-primary is-small', disabled: !!busy, onClick: () => call({ action: 'add', name: newName.trim() }, 'owner.toastAdded') }, '＋ ' + t('owner.add'))
+            ),
+            h('div', { className: 'xmw-form-hint' }, t('owner.hint')),
+            error ? h('div', { className: 'xmw-form-error', role: 'alert' }, error) : null
+          ),
+          h('div', { className: 'xmw-dialog-foot' },
+            h('button', { type: 'button', className: 'xmw-ghost', onClick: onClose, disabled: !!busy }, t('detail.close'))
+          )
+        )
+      );
+    }
+
     // ---------------- 主面板 ----------------
     function WardrobeApp(props) {
       const t = props.t;
       const [state, setState] = useState(null);
-      const [ownerId, setOwnerId] = useState('xiaoman');
+      const [ownerId, setOwnerId] = useState('');
       const [loading, setLoading] = useState(true);
       const [loadError, setLoadError] = useState('');
       const [category, setCategory] = useState('__all__');
@@ -711,6 +771,7 @@ window.__ModuleLoader__.load({
       const [promptTarget, setPromptTarget] = useState(null);
       const [editTarget, setEditTarget] = useState(null);
       const [refView, setRefView] = useState(null);
+      const [ownerDialog, setOwnerDialog] = useState(false);
       const [toast, setToast] = useState(null);
       const [, setLocaleTick] = useState(0);
 
@@ -748,7 +809,7 @@ window.__ModuleLoader__.load({
       const counts = useMemo(() => {
         const c = {}; for (const it of items) c[it.category] = (c[it.category] || 0) + 1; return c;
       }, [items]);
-      const anyOverlay = !!(selected || promptTarget || editTarget || refView);
+      const anyOverlay = !!(selected || promptTarget || editTarget || refView || ownerDialog);
       useEffect(() => {
         if (!anyOverlay) return undefined;
         const onKey = (e) => {
@@ -756,11 +817,12 @@ window.__ModuleLoader__.load({
           if (refView) setRefView(null);
           else if (promptTarget) setPromptTarget(null);
           else if (editTarget) setEditTarget(null);
+          else if (ownerDialog) setOwnerDialog(false);
           else if (selectedId) setSelectedId(null);
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-      }, [anyOverlay, refView, promptTarget, editTarget, selectedId]);
+      }, [anyOverlay, refView, promptTarget, editTarget, selectedId, ownerDialog]);
       useEffect(() => {
         if (!anyOverlay) return undefined;
         const prev = document.body.style.overflow;
@@ -808,17 +870,15 @@ window.__ModuleLoader__.load({
       // ---- 头部 ----
       const ownerItems = state && Array.isArray(state.owners) ? state.owners : [];
       const activeOwnerId = (state && state.owner) || ownerId;
-      const isFeiyu = activeOwnerId === 'feiyu';
-      const isGege = activeOwnerId === 'gege';
-      const ownerSuffix = isFeiyu ? 'Feiyu' : isGege ? 'Gege' : '';
-      const ownerTextKey = (base) => base + ownerSuffix;
-      const todayLabel = t(ownerTextKey('hero.today'));
+      const activeOwner = ownerItems.find((o) => o.id === activeOwnerId) || ownerItems[0] || null;
+      const activeName = activeOwner && activeOwner.name ? activeOwner.name : '';
+      const todayLabel = activeName ? t('hero.todayNamed', { name: activeName }) : t('hero.today');
+      const heroTitle = activeName ? t('hero.titleNamed', { name: activeName }) : t('hero.titleDefault');
       const hero = h('header', { className: 'xmw-hero' },
         h('div', { className: 'xmw-brand' },
-          h('div', { className: 'xmw-eyebrow' }, h('span', { className: 'xmw-star' }, '✦'), t(ownerTextKey('hero.eyebrow'))),
-          h('h1', { className: 'xmw-title' }, t(ownerTextKey('hero.title'))),
-          h('p', { className: 'xmw-sub' }, t(ownerTextKey('hero.subtitle'))),
-          h('p', { className: 'xmw-artnotice' }, t(ownerTextKey('hero.artNotice')))
+          h('div', { className: 'xmw-eyebrow' }, h('span', { className: 'xmw-star' }, '✦'), t('hero.eyebrow')),
+          h('h1', { className: 'xmw-title' }, heroTitle),
+          h('p', { className: 'xmw-sub' }, t('hero.subtitle'))
         ),
         h('div', { className: 'xmw-hero-actions' },
           h('div', { className: 'xmw-today', 'aria-live': 'polite', title: today ? todayLabel + today.name : t('hero.none') },
@@ -834,10 +894,14 @@ window.__ModuleLoader__.load({
       const ownersBar = ownerItems.length ? h('div', { className: 'xmw-owners', role: 'tablist', 'aria-label': t('owner.label') },
         h('span', { className: 'xmw-owners-label' }, t('owner.label')),
         ...ownerItems.map((o) => h('button', { key: o.id, type: 'button', role: 'tab', 'aria-selected': o.id === activeOwnerId, className: 'xmw-owner-btn' + (o.id === activeOwnerId ? ' is-active' : ''), onClick: () => switchOwner(o.id) },
-          h('span', { className: 'xmw-owner-dot' }, o.id === 'feiyu' ? '◈' : o.id === 'gege' ? '◆' : '✦'),
-          h('span', null, o.name),
+          h('span', { className: 'xmw-owner-dot' }, '✦'),
+          h('span', null, o.name || t('owner.defaultName')),
           h('span', { className: 'xmw-owner-count' }, o.count || 0)
-        ))
+        )),
+        h('button', { type: 'button', className: 'xmw-owner-btn xmw-owner-manage', onClick: () => setOwnerDialog(true), title: t('owner.manage') },
+          h('span', { className: 'xmw-owner-dot' }, '⚙'),
+          h('span', null, t('owner.manage'))
+        )
       ) : null;
 
       // ---- 筛选栏 ----
@@ -937,7 +1001,7 @@ window.__ModuleLoader__.load({
             h('div', { className: 'xmw-detail-info' },
               h('div', { className: 'xmw-detail-head' },
                 h('div', { className: 'xmw-detail-top' },
-                  h('span', { className: 'xmw-pill' }, selected.ownerName || '小满'),
+                  h('span', { className: 'xmw-pill' }, selected.ownerName || t('owner.defaultName')),
                   h('span', { className: 'xmw-pill' }, selected.category),
                   isCur ? h('span', { className: 'xmw-pill is-solid' }, '✦ ' + t('card.current')) : null
                 ),
@@ -951,18 +1015,10 @@ window.__ModuleLoader__.load({
               h('div', null,
                 h('div', { className: 'xmw-sec-title' }, t('detail.traits')),
                 h('div', { className: 'xmw-traits' },
-                  selected.owner === 'gege'
-                    ? h('span', { className: 'xmw-trait' }, t('detail.gege.face'))
-                    : selected.owner === 'feiyu'
-                    ? h('span', { className: 'xmw-trait' }, h('b', null, t('detail.ears')), t('detail.feiyu.ears'))
-                    : h('span', { className: 'xmw-trait' }, h('b', null, t('detail.ears')), selected.traits && selected.traits.earFins ? t('detail.ears.old') : t('detail.ears.none')),
-                  selected.owner === 'gege'
-                    ? null
-                    : selected.owner === 'feiyu'
-                    ? h('span', { className: 'xmw-trait' }, h('b', null, t('detail.tail')), t('detail.feiyu.tail'))
-                    : h('span', { className: 'xmw-trait' }, h('b', null, t('detail.tail')), t('detail.tail.' + tailKey(selected)))
+                  h('span', { className: 'xmw-trait' }, h('b', null, t('detail.ears')), selected.traits && selected.traits.earFins ? t('detail.ears.old') : t('detail.ears.none')),
+                  h('span', { className: 'xmw-trait' }, h('b', null, t('detail.tail')), t('detail.tail.' + tailKey(selected)))
                 ),
-                h('p', { className: 'xmw-traitnote' }, t(selected.owner === 'feiyu' ? 'detail.feiyu.traitsHint' : selected.owner === 'gege' ? 'detail.gege.traitsHint' : 'detail.traitsHint'))
+                h('p', { className: 'xmw-traitnote' }, t('detail.traitsHint'))
               ),
               (selected.tags || []).length ? h('div', null,
                 h('div', { className: 'xmw-sec-title' }, t('detail.tags')),
@@ -991,12 +1047,13 @@ window.__ModuleLoader__.load({
         );
       }
 
-      return h('div', { className: 'xmw-root' + (isFeiyu ? ' xmw-theme-feiyu' : isGege ? ' xmw-theme-gege' : '') },
+      return h('div', { className: 'xmw-root' },
         h('style', null, CSS),
         hero, ownersBar, toolbar, main,
         detail,
         promptTarget ? h(PromptDialog, { key: 'prompt-' + promptTarget.id, t, target: promptTarget, onClose: () => setPromptTarget(null) }) : null,
         editTarget ? h(EditDialog, { key: 'edit-' + (editTarget.mode === 'edit' ? editTarget.item.id : 'new'), t, target: editTarget, categories, owners: ownerItems, onClose: () => setEditTarget(null), onSaved }) : null,
+        ownerDialog ? h(OwnerDialog, { key: 'owners', t, owners: ownerItems, onClose: () => setOwnerDialog(false), onChanged: (st) => { if (st) setState(st); }, onToast: setToast }) : null,
         refView ? h(Lightbox, { t, view: refView, onClose: () => setRefView(null) }) : null,
         toast ? h('div', { className: 'xmw-toast', role: toast.kind === 'error' ? 'alert' : 'status', 'aria-live': 'polite' }, h('span', { className: 'xmw-toast-dot' }), h('span', null, toast.text)) : null
       );

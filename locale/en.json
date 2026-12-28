@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Xiaoman's Wardrobe",
-    "description": "A shared outfit gallery for Xiaoman, Feiyu and Gege: browse by owner and category, view references, pick what to wear today and render each outfit's Chinese prompt (originally written for Seedream) — or add new outfits.",
+    "description": "A local-first wardrobe gallery for DSH: browse outfits by owner and category, see full images and references, set today's outfit, and copy drawing prompts. Starts empty; rename or add owners right in the panel.",
     "detail": "docs/DETAIL.md"
   }
 }

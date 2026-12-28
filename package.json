@@ -2,17 +2,17 @@
   "name": "dsh-xiaoman-wardrobe",
   "version": "1.0.0",
   "type": "module",
-  "description": "小满的衣柜：在 DSH 侧栏打开的衣橱图库，按主人和分类翻衣服、看大图与参考图、设「今天穿」、复制画图提示词，也能自己添衣服。",
+  "description": "小满的衣柜：在 DSH 侧栏打开的衣橱图库，按主人和分类翻衣服、看大图与参考图、设「今天穿」、复制画图提示词，也能自己添衣服；主人在面板里改名或增减。",
   "keywords": ["dsh", "dsh-plugin", "cordis", "wardrobe", "outfit", "image-gallery"],
-  "author": "RedTiling",
+  "author": "Red1ling",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/RedTiling/dsh--wardrobe.git"
+    "url": "git+https://github.com/Red1ling/dsh--wardrobe.git"
   },
-  "homepage": "https://github.com/RedTiling/dsh--wardrobe#readme",
+  "homepage": "https://github.com/Red1ling/dsh--wardrobe#readme",
   "bugs": {
-    "url": "https://github.com/RedTiling/dsh--wardrobe/issues"
+    "url": "https://github.com/Red1ling/dsh--wardrobe/issues"
   },
   "exports": {
     ".": "./index.js",
